@@ -11,6 +11,8 @@ python = "^3.11"
 mcp = {extras = ["cli"], version = "^1.6"}
 starlette = "^0.41"
 uvicorn = "^0.32"
+openai-agents = "^0.0.3"
+openai = "^1.0.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3"

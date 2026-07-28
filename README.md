@@ -7,6 +7,7 @@
 ## 結構
 
 ```
+agent.py                  # OpenAI Agents SDK 層：把兩個 provider 接成 Agent 的 mcp_servers
 mcp_multi_tool_lab/
   server.py              # 用 Starlette 把兩個 provider 掛在 /<slug>/mcp 底下
   providers/
@@ -62,6 +63,17 @@ curl -N http://localhost:8000/eva_air/mcp \
 4. `eva_air_dry_run_cancel(booking_id="EVA-0001")`
 
 `uk_railway` 系列 tool 用法相同，把 flight 換成 train 即可。
+
+## OpenAI Agents SDK 層
+
+`agent.py` 用 [`openai-agents`](https://github.com/openai/openai-agents-python) SDK 把兩個 provider 各接成一個 `Agent`：
+
+| Agent | MCP server | Tools |
+|---|---|---|
+| `AirlineAgent` | `eva_air`（`agents.mcp.MCPServerStreamableHttp` 指向 `/eva_air/mcp`） | `format_itinerary` + eva_air 的 5 個 MCP tool |
+| `RailwayAgent` | `uk_railway`（指向 `/uk_railway/mcp`） | `format_itinerary` + uk_railway 的 5 個 MCP tool |
+
+跑之前記得先啟動 `mcp_multi_tool_lab.server`（見上方「安裝與啟動」），`agent.py` 才能連得到這兩個 MCP server。
 
 ## 注意事項
 
