@@ -1,0 +1,20 @@
+[tool.poetry]
+name = "mcp-multi-tool-lab"
+version = "0.1.0"
+description = "Multi-provider MCP test fixture: an airline + railway demo server exposing several MCP tools per provider, for exercising MCP tool discovery/invocation in QA tooling."
+authors = ["Una Chi"]
+readme = "README.md"
+packages = [{ include = "mcp_multi_tool_lab" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+mcp = {extras = ["cli"], version = "^1.6"}
+starlette = "^0.41"
+uvicorn = "^0.32"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
